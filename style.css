@@ -1,0 +1,96 @@
+/* Ferial's Birthday · style.css */
+:root{--rose:#ff4f9a;--pink:#ff7eb6;--blush:#ffd1e6;--cream:#fff3e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;color:var(--blush);font-family:Georgia,"Palatino Linotype",serif;background:radial-gradient(120% 80% at 50% 0%,#5e1745 0%,#2b0b21 50%,#12040d 100%) fixed;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:60}
+#flash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0,#ff9cc6 30%,#ff4f9a00 70%)}
+#flash.go{animation:flash 1.8s ease}
+@keyframes flash{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;padding:12vh 6vw;text-align:center}
+.script{font-family:"Segoe Script","Snell Roundhand","Brush Script MT","Apple Chancery",cursive;font-weight:400}
+h1{font-size:clamp(2.2rem,8vw,5rem);line-height:1.3}
+h2{font-size:clamp(1.8rem,6vw,3.5rem);line-height:1.35}
+.glow{background:linear-gradient(90deg,#ffd1e6,#ff7eb6,#ffe9c7,#ff7eb6,#ffd1e6);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;filter:drop-shadow(0 0 16px rgba(255,79,154,.5))}
+@keyframes shine{to{background-position:250% 0}}
+.eyebrow{letter-spacing:.4em;font-size:.8rem;color:#ff9cc6}
+.sub{max-width:34rem;line-height:1.7;opacity:.88;font-size:clamp(1rem,2.8vw,1.2rem)}
+.name{font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.6em;text-indent:.6em;color:var(--cream)}
+.btn{cursor:pointer;border:1px solid rgba(255,209,230,.6);color:#fff;font:inherit;font-size:1.05rem;padding:.95rem 2rem;border-radius:99px;background:linear-gradient(135deg,rgba(255,79,154,.85),rgba(255,126,182,.55));box-shadow:0 0 28px rgba(255,79,154,.5),inset 0 0 12px rgba(255,255,255,.25);transition:transform .3s,box-shadow .3s}
+.btn:hover:not(:disabled){transform:translateY(-3px) scale(1.04);box-shadow:0 0 46px rgba(255,79,154,.85)}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.next{color:#ff9cc6;text-decoration:none;letter-spacing:.2em;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity 1s;margin-top:1rem}
+.next.show{opacity:1;pointer-events:auto;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.2s,transform 1.2s,filter 1.2s;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* intro entrance: the one orchestrated moment */
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(10px)}}
+#intro .eyebrow{animation:rise 1.6s .1s both}
+#intro h1{animation:rise 1.8s .5s both,shine 7s linear infinite}
+#intro .sub{animation:rise 1.6s 1.4s both}
+#intro .btn{animation:rise 1.6s 2.1s both}
+#wishmsg{min-height:3.4rem;opacity:0;transition:opacity 2s}#wishmsg.in{opacity:1}
+
+/* cake */
+#cake{width:min(260px,62vw);cursor:pointer;overflow:visible;filter:drop-shadow(0 12px 30px rgba(255,79,154,.45))}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ffb347)}
+@keyframes flick{to{transform:scale(1.12,.92) rotate(3deg)}}
+#cake.out .flame{animation:none;opacity:0;transition:opacity .6s}
+
+/* cinema */
+#scenes{display:grid;gap:clamp(3rem,9vw,6rem);width:min(880px,100%)}
+.scene{display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0c0309;border:1px solid rgba(255,209,230,.5);box-shadow:0 0 0 8px rgba(255,126,182,.08),0 0 60px rgba(255,79,154,.35),0 30px 60px rgba(0,0,0,.5)}
+.scene:nth-child(odd) .frame{transform:rotate(-.6deg)}.scene:nth-child(even) .frame{transform:rotate(.6deg)}
+.frame video{width:100%;height:100%;object-fit:contain;display:block}
+.big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:1px solid #fff9;background:rgba(255,79,154,.55);backdrop-filter:blur(6px);color:#fff;font-size:1.8rem;cursor:pointer;box-shadow:0 0 40px rgba(255,79,154,.7);transition:opacity .4s}
+.playing .big{opacity:0;pointer-events:none}
+.missing{display:none;position:absolute;inset:0;place-content:center;gap:.6rem;padding:1rem;background:radial-gradient(circle,#5e1745,#1a0612);color:#ffb8d6;font-size:.95rem}
+.missing b{font-size:1.4rem;font-weight:400}
+.nofile .missing{display:grid}.nofile .big{display:none}
+.ctl{display:flex;gap:.7rem;align-items:center;width:100%;padding:.5rem .9rem;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,209,230,.25);backdrop-filter:blur(8px)}
+.ctl button{background:none;border:0;color:#fff;font-size:1.05rem;cursor:pointer;min-width:2rem}
+.bar{flex:1;min-width:0;accent-color:#ff4f9a}
+.time{font-size:.75rem;opacity:.8;white-space:nowrap}
+.scene h3{font-size:1.5rem;color:#ffb8d6}
+.cap{opacity:.88;max-width:30rem;line-height:1.7;font-style:italic}
+
+/* envelope + letter */
+#env{position:relative;width:min(320px,80vw);height:210px;cursor:pointer;perspective:900px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+#env>*{position:absolute}
+.env-back{inset:0;border-radius:8px;background:#c93d75}
+.env-front{inset:0;border-radius:8px;background:linear-gradient(#ff9cc6,#e85b92);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.env-flap{left:0;top:0;width:100%;height:58%;background:linear-gradient(#ff7eb6,#f0609a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;z-index:3}
+.seal{left:50%;top:56%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff5c7a,#a8143c);color:#ffd1e6;z-index:4;transform:translate(-50%,-50%);transition:.6s;box-shadow:0 0 18px #ff4f9a}
+#env:hover .seal{box-shadow:0 0 32px #ff4f9a}
+#env.open .env-flap{transform:rotateX(180deg)}
+#env.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+#env.gone{height:0;opacity:0;transform:scale(.7);pointer-events:none;margin:-.6rem 0;transition:height 1s,opacity 1s,transform 1s}
+#paper{display:none;width:min(580px,90vw);padding:2.2rem 1.8rem 1.8rem;border-radius:6px;color:#8a2552;text-align:left;background:repeating-linear-gradient(#fff6ef 0 2.1rem,#f6d6e2 2.1rem calc(2.1rem + 1px)),#fff6ef;box-shadow:0 0 70px rgba(255,126,182,.55),0 25px 50px rgba(0,0,0,.45);transform:rotate(-1deg)}
+#paper.show{display:block;animation:unfurl 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfurl{from{opacity:0;transform:translateY(60px) scale(.8) rotate(-4deg)}}
+#ink{white-space:pre-wrap;font-size:clamp(1.1rem,4vw,1.5rem);line-height:2.1rem;min-height:8.4rem}
+#ink.typing::after{content:"▍";animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.sign{margin-top:1.2rem;text-align:right;font-size:1.25rem;line-height:1.7;opacity:0;transition:opacity 2s}.sign.in{opacity:1}
+
+/* finale */
+#bigheart{font-size:clamp(5rem,20vw,9rem);line-height:1;color:var(--rose);text-shadow:0 0 30px #ff4f9a,0 0 80px #ff4f9a;animation:beat 1.4s infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.15)}30%{transform:scale(.97)}}
+
+#music{position:fixed;z-index:80;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,209,230,.5);background:rgba(255,79,154,.25);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer;transition:opacity 1s,box-shadow .4s}
+body.locked #music{opacity:0;pointer-events:none}
+#music.on{box-shadow:0 0 24px #ff4f9a;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+/* bouquet: a real photo that develops into view */
+#bouquet{margin:0 auto .6rem;width:min(440px,92vw);aspect-ratio:1;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;overflow:hidden;border:2px solid rgba(255,209,230,.65);box-shadow:0 0 0 8px rgba(255,126,182,.1),0 0 70px rgba(255,40,80,.55),0 30px 60px rgba(0,0,0,.5);position:relative}
+#bouquet img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(14px) saturate(.6);transform:scale(1.15);transition:opacity 2s,filter 2.6s,transform 3.5s cubic-bezier(.2,.7,.2,1)}
+#bouquet.bloom img{opacity:1;filter:none;transform:scale(1)}
+#bouquet::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(26,6,18,.55)}

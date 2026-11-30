@@ -1,0 +1,16 @@
+/*
+  ✏️  YOUR LOVE LETTER  ✏️
+  Delete the text below and write whatever you want between the two ` marks.
+  Every new line you type is kept. Add as many lines as you like, signature included.
+  Only rule: don't type a ` (backtick), a backslash, or the characters ${ inside the letter.
+  Save the file, then refresh the page.
+*/
+window.LETTER = `
+HBenoooooooootaaaaaa taaaaaaaaeyyyyyyy sghyeeeeraaaaaaaa  ❤️❤️❤️❤️❤️❤️Joyeux anniversaire  kol 3am wntya bkhiiiiir w b alf alf alf khir ❤️❤️❤️❤️❤️❤️ kol 3am whna mea baed wkol 3am w ana nziiiiid nbghiiiiik glbyyy bzeeeef bzeeeef wkter wkter hayatyyy ❤️❤️ wkol 3am wntya ti3îni kter wkter  (kyna wlala) 😂❤️
+
+Mhim hayaty rby ykhalik lya benota taey wsy omryy wliti 9adi ghyr lyom brk bseh wnchlh omryy kol 3am wnta bkhir tae sah wlh la nmout elik ana omryyy bzeeef bzeeef wn3che9 fiiiiik ketkota taey wrby ykhlik lya omryy wnchlh ya rby tg3dy dima ferhana wmliha benota taey wdima nbgho baedana glbyy 
+Rby ykhalik lya benoty li kebret ❤️
+
+Forever yours,
+Sohaib
+`;

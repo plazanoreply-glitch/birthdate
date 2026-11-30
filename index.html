@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For Ferial ♥ Happy Birthday</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<canvas id="bg"></canvas><canvas id="fx"></canvas><div id="flash"></div>
+<button id="music" title="Music on/off" aria-label="Music on/off">♪</button>
+
+<!-- 1 · INTRO -->
+<section id="intro">
+  <p class="eyebrow">12 · 12 · 2003</p>
+  <h1 class="script glow">A Little Surprise<br>For My Princess</h1>
+  <p class="sub">Made with every heartbeat, just for you, Ferial.</p>
+  <button class="btn" id="begin">Open your surprise ✨</button>
+</section>
+
+<!-- 2 · BIRTHDAY REVEAL -->
+<section id="reveal">
+  <p class="eyebrow reveal">Today the whole universe celebrates</p>
+  <div class="reveal"><h2 class="script glow">Happy Birthday,<br>My Princess ❤️</h2></div>
+  <p class="name reveal">FERIAL</p>
+  <svg id="cake" class="reveal" viewBox="0 0 240 230" aria-label="Birthday cake with three candles">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc0"/><stop offset="1" stop-color="#e0487f"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff8fc0"/></linearGradient>
+      <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffc15a"/><stop offset="1" stop-color="#ff7a3c"/></radialGradient>
+    </defs>
+    <ellipse cx="120" cy="208" rx="108" ry="14" fill="#ffd1e6" opacity=".85"/>
+    <rect x="28" y="130" width="184" height="78" rx="12" fill="url(#g1)"/>
+    <rect x="62" y="84" width="116" height="52" rx="10" fill="url(#g2)"/>
+    <g fill="#fff0f7">
+      <ellipse cx="40" cy="134" rx="15" ry="11"/><ellipse cx="70" cy="136" rx="15" ry="13"/><ellipse cx="100" cy="134" rx="15" ry="11"/>
+      <ellipse cx="130" cy="136" rx="15" ry="13"/><ellipse cx="160" cy="134" rx="15" ry="11"/><ellipse cx="190" cy="136" rx="15" ry="13"/>
+      <ellipse cx="74" cy="88" rx="14" ry="10"/><ellipse cx="104" cy="90" rx="14" ry="12"/><ellipse cx="134" cy="88" rx="14" ry="10"/><ellipse cx="164" cy="90" rx="14" ry="12"/>
+    </g>
+    <text x="120" y="182" text-anchor="middle" font-size="24" fill="#fff" font-family="Segoe Script,Brush Script MT,cursive">Ferial</text>
+    <g fill="#fff7fb"><rect x="92" y="52" width="8" height="34" rx="3"/><rect x="114" y="52" width="8" height="34" rx="3"/><rect x="136" y="52" width="8" height="34" rx="3"/></g>
+    <ellipse class="flame" cx="96" cy="42" rx="5" ry="10" fill="url(#fl)"/>
+    <ellipse class="flame" cx="118" cy="42" rx="5" ry="10" fill="url(#fl)" style="animation-delay:.07s"/>
+    <ellipse class="flame" cx="140" cy="42" rx="5" ry="10" fill="url(#fl)" style="animation-delay:.12s"/>
+  </svg>
+  <div class="reveal"><button class="btn" id="wish">Make a wish &amp; blow the candles 🕯️</button></div>
+  <p id="wishmsg" class="sub script"></p>
+  <a class="next" href="#cinema">CONTINUE ↓</a>
+</section>
+
+<!-- 3 · OUR LITTLE CINEMA (scenes are built by script.js from the VIDEOS list) -->
+<section id="cinema">
+  <div class="reveal"><h2 class="script glow">Our Little Cinema</h2></div>
+  <p class="sub reveal">Four tiny films, one very big heart. Press play.</p>
+  <div id="scenes"></div>
+  <a class="next show" href="#letter">CONTINUE ↓</a>
+</section>
+
+<!-- 4 · LOVE LETTER -->
+<section id="letter">
+  <div class="reveal"><h2 class="script glow">A Letter For You</h2></div>
+  <div id="env" class="reveal" role="button" tabindex="0" aria-label="Open the letter">
+    <div class="env-back"></div><div class="env-flap"></div><div class="env-front"></div><div class="seal">❤</div>
+  </div>
+  <p id="hint" class="sub">Tap the envelope</p>
+  <div id="paper"><p id="ink" class="script"></p></div>
+  <a class="next" href="#finale">ONE LAST THING ↓</a>
+</section>
+
+<!-- 5 · FINALE -->
+<section id="finale">
+  <div id="bigheart">❤</div>
+  <div class="reveal"><h2 class="script glow">If I could choose again,<br>I’d still choose you.<br>Forever. ❤️</h2></div>
+  <p class="sub">Happy birthday, Ferial.<br>Your Sohaib</p>
+  <div class="reveal">
+    <figure id="bouquet"><!-- 🌹 Replace images/bouquet.png with any photo you like (keep the name, or change it here) --><img src="images/bouquet.png" alt="A huge bouquet of red roses" width="554" height="554"></figure>
+    <p class="script sub">For you, Ferial 🌹</p>
+  </div>
+  <button class="btn" id="replay">Relive the magic ↑</button>
+</section>
+
+<!-- ✏️ Your letter lives in letter.txt -->
+<script src="letter.txt"></script>
+<script src="script.js"></script>
+</body>
+</html>
